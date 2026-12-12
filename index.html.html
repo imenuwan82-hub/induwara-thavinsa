@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Induwara & Thavinsa's Love Story ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Sinhala & Romantic Serif/Script Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-primary: #080808;
+            --bg-secondary: #12080a;
+            --text-primary: #FAFAFA;
+            --text-muted: #fda4af;
+            --accent-red: #e11d48;
+            --accent-crimson: #be123c;
+            --border-subtle: rgba(225, 29, 72, 0.35);
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-romantic {
+            font-family: 'Playfair Display', 'Noto Sans Sinhala', serif;
+        }
+
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .font-sinhala {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+        }
+
+        /* Natural Full Color Photo Treatment with Romantic Glow */
+        .love-photo {
+            transition: transform 0.6s ease, filter 0.6s ease;
+        }
+
+        .group:hover .love-photo {
+            filter: contrast(1.04) saturate(1.08);
+        }
+
+        /* Floating Particles (Red & Black Hearts & Red Kisses) */
+        @keyframes floatBurst {
+            0% {
+                transform: translateY(0) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            70% {
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(-95vh) scale(1.35) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .burst-particle {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: floatBurst ease-out forwards;
+            user-select: none;
+            text-shadow: 0 2px 14px rgba(225, 29, 72, 0.65);
+        }
+
+        /* Ambient Background Hearts */
+        @keyframes ambientFloat {
+            0% { transform: translateY(105vh) scale(0.7); opacity: 0; }
+            25% { opacity: 0.35; }
+            85% { opacity: 0.25; }
+            100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+        }
+
+        .ambient-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: ambientFloat linear infinite;
+            text-shadow: 0 0 10px rgba(225, 29, 72, 0.4);
+        }
+
+        /* Dark Crimson-Tinted Book Styling ("Our Journey") */
+        .book-paper {
+            background-color: #16090c;
+            color: #fff1f2;
+            background-image: linear-gradient(to bottom, transparent 95%, rgba(225, 29, 72, 0.16) 96%);
+            background-size: 100% 2.1rem;
+            line-height: 2.1rem;
+            box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.85), inset 12px 0 25px -12px rgba(225, 29, 72, 0.2);
+        }
+
+        .book-spine {
+            background: linear-gradient(90deg, rgba(0,0,0,0.05) 0%, rgba(225, 29, 72, 0.28) 50%, rgba(0,0,0,0.05) 100%);
+        }
+
+        /* Sleek Black & Red Card Borders with Ruby Glow */
+        .romantic-card {
+            background-color: #12080a;
+            border: 1px solid rgba(225, 29, 72, 0.35);
+            box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.9), 0 0 22px -6px rgba(225, 29, 72, 0.22);
+        }
+
+        /* Pulse animation for Kiss Button */
+        @keyframes kissPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(225, 29, 72, 0.6); }
+            50% { transform: scale(1.09); box-shadow: 0 0 32px rgba(225, 29, 72, 0.9); }
+        }
+
+        .kiss-fab {
+            animation: kissPulse 2.2s infinite ease-in-out;
+        }
+
+        /* Shake animation for wrong password */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake-anim {
+            animation: shake 0.4s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-rose-600 selection:text-white">
+
+    <!-- Ambient Floating Hearts Background -->
+    <div id="ambient-hearts" aria-hidden="true"></div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
+        <div class="bg-[#16090c]/95 backdrop-blur-md text-rose-50 px-5 py-2.5 rounded-full shadow-2xl border border-rose-500/40 flex items-center gap-2 text-xs sm:text-sm font-medium">
+            <span id="toast-emoji">❤️</span>
+            <span id="toast-text">Saved!</span>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         1. PASSWORD LOCK SCREEN (Password: 20260718)
+    ========================================================== -->
+    <section id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-[#080808] via-[#160609] to-[#080808] p-4 transition-all duration-700">
+        <div id="lock-card" class="max-w-md w-full bg-[#12080a]/95 backdrop-blur-xl rounded-3xl p-8 sm:p-10 romantic-card text-center relative overflow-hidden">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-tr from-rose-700 to-rose-500 text-white flex items-center justify-center shadow-lg shadow-rose-600/40">
+                <i data-lucide="heart" class="w-8 h-8 fill-current"></i>
+            </div>
+
+            <p class="text-xs uppercase tracking-[0.25em] text-rose-400 font-semibold mb-1">Private Love Diary</p>
+            <h1 class="font-romantic text-2xl sm:text-3xl font-bold text-white mb-2">
+                Induwara &amp; Thavinsa's Love Story
+            </h1>
+            <p class="font-sinhala text-sm text-rose-100/80 mb-6">
+                අපේ ආදර කතාවට ඇතුළු වෙන්න රහස් අංකය (Password) ඇතුළත් කරන්න ❤️
+            </p>
+
+            <form id="password-form" class="space-y-4">
+                <div class="relative">
+                    <input 
+                        type="password" 
+                        id="password-input" 
+                        inputmode="numeric"
+                        placeholder="Enter Password (YYYYMMDD)" 
+                        class="w-full text-center tracking-[0.3em] text-lg font-bold px-4 py-3.5 rounded-2xl bg-[#080808] border border-rose-500/40 text-white placeholder-rose-300/40 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 transition"
+                        required
+                    >
+                </div>
+                <p id="password-error" class="hidden text-xs text-rose-400 font-medium font-sinhala">
+                    වැරදි Password එකක් බබා! ආයේ උත්සාහ කරන්න 🥺❤️
+                </p>
+                <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-700 via-rose-600 to-rose-700 text-white font-bold text-base shadow-lg shadow-rose-600/35 hover:from-rose-600 hover:to-rose-500 active:scale-95 transition flex items-center justify-center gap-2">
+                    <span>Unlock Our Story</span>
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </button>
+            </form>
+
+            <p class="mt-5 text-[11px] text-rose-300/50">
+                Hint: අපේ විශේෂම දවස (2026.07.18) ✨
+            </p>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         MAIN WEBSITE CONTENT (HIDDEN UNTIL UNLOCKED)
+    ========================================================== -->
+    <div id="app-wrapper" class="hidden opacity-0 transition-opacity duration-1000">
+
+        <!-- Sticky Top Bar -->
+        <header class="sticky top-0 z-30 bg-[#080808]/90 backdrop-blur-md border-b border-rose-500/25 px-4 py-3">
+            <div class="max-w-5xl mx-auto flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-rose-500 text-xl">❤️</span>
+                    <span class="font-romantic font-bold text-white text-sm sm:text-lg">
+                        Induwara &amp; Thavinsa's Love Story
+                    </span>
+                </div>
+                <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-rose-200/80">
+                    <a href="#counter-sec" class="hover:text-rose-400 transition">Anniversary</a>
+                    <a href="#profiles-sec" class="hover:text-rose-400 transition">Profiles</a>
+                    <a href="#journey-sec" class="hover:text-rose-400 transition">Our Journey</a>
+                    <a href="#gallery-sec" class="hover:text-rose-400 transition">Photos &amp; Songs</a>
+                    <a href="#gifts-sec" class="hover:text-rose-400 transition">බබාට තෑගි</a>
+                </nav>
+                <button id="header-heart-btn" class="px-3.5 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold shadow-md shadow-rose-600/30 hover:bg-rose-500 transition flex items-center gap-1.5">
+                    <span>Send Love</span> ❤️
+                </button>
+            </div>
+        </header>
+
+        <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16 sm:space-y-24">
+
+            <!-- =========================================================
+                 2. HERO SECTION & MAIN COUPLE PHOTO
+            ========================================================== -->
+            <section class="text-center space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-950/70 border border-rose-500/40 text-rose-200 text-xs font-semibold tracking-wider uppercase shadow-sm shadow-rose-600/20">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-500 fill-current"></i>
+                    <span>Forever Begins Here • 2026.07.18</span>
+                </div>
+
+                <h1 class="font-romantic text-3xl sm:text-5xl md:text-6xl font-bold text-white leading-tight">
+                    Induwara &amp; Thavinsa's<br>
+                    <span class="font-script text-5xl sm:text-6xl md:text-7xl text-rose-500 drop-shadow-[0_2px_16px_rgba(225,29,72,0.45)]">Love Story</span>
+                </h1>
+
+                <!-- Main Couple Photo Collage (Natural Color with Glowing Red Frame) -->
+                <div class="max-w-xl mx-auto">
+                    <div class="relative bg-[#12080a] p-3 sm:p-4 rounded-3xl romantic-card group overflow-hidden">
+                        <div class="relative rounded-2xl overflow-hidden bg-[#080808] aspect-[3/4] sm:aspect-[4/5] ring-1 ring-rose-500/30">
+                            <img 
+                                id="main-couple-img"
+                                src="WhatsApp Image 2026-12-12 at 1.46.08 PM.jpeg" 
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x1000/12080a/fda4af?text=Induwara+%26+Thavinsa+%E2%9D%A4%EF%B8%8F';"
+                                alt="Induwara & Thavinsa Main Couple Photo" 
+                                class="love-photo w-full h-full object-cover object-center group-hover:scale-105"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#080808]/90 via-black/15 to-transparent flex items-end justify-center p-6">
+                                <p class="font-sinhala text-rose-50 text-sm sm:text-base font-medium drop-shadow">
+                                    "ඔයයි මමයි එකතු වුණ දවසේ ඉඳන් මගේ මුළු ලෝකෙම ලස්සන වුණා මගේ සුදු..." ❤️
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 3. LIVE ANNIVERSARY DAY COUNTER (From 2026.07.18)
+            ========================================================== -->
+            <section id="counter-sec" class="scroll-mt-20">
+                <div class="bg-gradient-to-br from-[#160609] via-[#0a0405] to-[#1a070b] border border-rose-500/45 rounded-3xl p-6 sm:p-10 text-white text-center shadow-[0_0_40px_-10px_rgba(225,29,72,0.35)] relative overflow-hidden">
+                    <div class="absolute -top-12 -left-12 w-40 h-40 bg-rose-600/10 rounded-full blur-xl pointer-events-none"></div>
+                    <div class="absolute -bottom-12 -right-12 w-44 h-44 bg-rose-600/10 rounded-full blur-xl pointer-events-none"></div>
+
+                    <p class="text-xs uppercase tracking-[0.25em] text-rose-400 font-semibold mb-2">
+                        Together Since • 2026.07.18
+                    </p>
+                    <h2 class="font-romantic text-2xl sm:text-4xl font-bold mb-6 text-white">
+                        අපේ ආදරේට ගතවුණ කාලය ⏳❤️
+                    </h2>
+
+                    <div class="grid grid-cols-4 gap-2 sm:gap-5 max-w-2xl mx-auto">
+                        <div class="bg-[#080808]/80 backdrop-blur-md rounded-2xl p-3 sm:p-5 border border-rose-500/40 shadow-[0_0_18px_-4px_rgba(225,29,72,0.35)]">
+                            <span id="count-days" class="block text-2xl sm:text-5xl font-bold font-romantic text-rose-500">0</span>
+                            <span class="text-[11px] sm:text-xs uppercase tracking-wider text-rose-200/80 mt-1 block">Days (දවස්)</span>
+                        </div>
+                        <div class="bg-[#080808]/80 backdrop-blur-md rounded-2xl p-3 sm:p-5 border border-rose-500/40 shadow-[0_0_18px_-4px_rgba(225,29,72,0.35)]">
+                            <span id="count-hours" class="block text-2xl sm:text-5xl font-bold font-romantic text-rose-500">00</span>
+                            <span class="text-[11px] sm:text-xs uppercase tracking-wider text-rose-200/80 mt-1 block">Hours (පැය)</span>
+                        </div>
+                        <div class="bg-[#080808]/80 backdrop-blur-md rounded-2xl p-3 sm:p-5 border border-rose-500/40 shadow-[0_0_18px_-4px_rgba(225,29,72,0.35)]">
+                            <span id="count-minutes" class="block text-2xl sm:text-5xl font-bold font-romantic text-rose-500">00</span>
+                            <span class="text-[11px] sm:text-xs uppercase tracking-wider text-rose-200/80 mt-1 block">Mins (මිනිත්තු)</span>
+                        </div>
+                        <div class="bg-[#080808]/80 backdrop-blur-md rounded-2xl p-3 sm:p-5 border border-rose-500/40 shadow-[0_0_18px_-4px_rgba(225,29,72,0.35)]">
+                            <span id="count-seconds" class="block text-2xl sm:text-5xl font-bold font-romantic text-rose-500">00</span>
+                            <span class="text-[11px] sm:text-xs uppercase tracking-wider text-rose-200/80 mt-1 block">Secs (තත්පර)</span>
+                        </div>
+                    </div>
+
+                    <p class="font-sinhala text-xs sm:text-sm text-rose-200/90 mt-6">
+                        හැම තත්පරයක්ම ඔයා එක්ක ගෙවන්න ලැබෙන එක මගේ ලොකුම වාසනාව ✨
+                    </p>
+                </div>
+            </section>
+
+            <!-- Romantic Quote Banner 1 -->
+            <div class="text-center max-w-2xl mx-auto px-6 py-5 rounded-3xl bg-[#12080a]/80 border border-rose-500/30 shadow-[0_0_25px_-8px_rgba(225,29,72,0.3)]">
+                <div class="inline-block text-rose-500 text-2xl mb-1">❝</div>
+                <p class="font-sinhala text-base sm:text-xl text-rose-50 font-medium italic leading-relaxed">
+                    "මේ ලෝකේ මට හම්බවුණ ලස්සනම තෑග්ග ඔයා... මගේ හුස්ම තියෙනකම් මම ඔයාට ආදරෙයි මගේ සුදු."
+                </p>
+            </div>
+
+            <!-- =========================================================
+                 4. COUPLE PROFILES (Baba & Sudu - Natural Color Portraits)
+            ========================================================== -->
+            <section id="profiles-sec" class="scroll-mt-20 space-y-8">
+                <div class="text-center">
+                    <h2 class="font-romantic text-3xl sm:text-4xl font-bold text-white">Two Hearts, One Soul ❤️🖤</h2>
+                    <p class="font-sinhala text-sm text-rose-300/80 mt-1">අපි දෙන්නගේ පුංචි විස්තර</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 relative">
+                    <!-- Profile 1: Induwara Menuwan (Baba) -->
+                    <div class="rounded-3xl p-6 sm:p-8 romantic-card flex flex-col items-center text-center group hover:-translate-y-1 hover:border-rose-500/70 transition duration-300">
+                        <div class="relative mb-5">
+                            <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1.5 bg-gradient-to-tr from-rose-700 via-rose-500 to-rose-900 shadow-lg shadow-rose-600/35">
+                                <img 
+                                    src="WhatsApp Image 2026-12-12 at 12.09.50 AM.jpeg" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/400x400/12080a/fda4af?text=Induwara+(Baba)';"
+                                    alt="Induwara Menuwan" 
+                                    class="love-photo w-full h-full object-cover rounded-full border-4 border-[#080808]"
+                                >
+                            </div>
+                            <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-rose-600 text-white text-xs font-bold px-4 py-1 rounded-full shadow shadow-rose-600/40">
+                                බබා (Baba) ❤️
+                            </span>
+                        </div>
+
+                        <h3 class="font-romantic text-2xl font-bold text-white mt-2">Induwara Menuwan</h3>
+                        <p class="text-xs uppercase tracking-widest text-rose-400 font-semibold mt-1">The Boy Who Loves You Most</p>
+
+                        <div class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-rose-950/60 border border-rose-500/30 text-rose-100 text-sm font-medium">
+                            <i data-lucide="cake" class="w-4 h-4 text-rose-500"></i>
+                            <span>Birthday: <strong class="text-white">2009.07.22</strong></span>
+                        </div>
+
+                        <p class="font-sinhala text-sm text-rose-200/75 mt-4 leading-relaxed">
+                            "හැමදාම ඔයාගේ ළඟින් ඉඳගෙන ඔයාව පරිස්සම් කරන ඔයාගේ ආදරණීය බබා."
+                        </p>
+                    </div>
+
+                    <!-- Profile 2: Thavinsa Kawmini (Sudu) -->
+                    <div class="rounded-3xl p-6 sm:p-8 romantic-card flex flex-col items-center text-center group hover:-translate-y-1 hover:border-rose-500/70 transition duration-300">
+                        <div class="relative mb-5">
+                            <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1.5 bg-gradient-to-tr from-rose-900 via-rose-500 to-rose-600 shadow-lg shadow-rose-600/35">
+                                <img 
+                                    src="WhatsApp Image 2026-12-12 at 12.09.49 AM.jpeg" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/400x400/12080a/fda4af?text=Thavinsa+(Sudu)';"
+                                    alt="Thavinsa Kawmini" 
+                                    class="love-photo w-full h-full object-cover rounded-full border-4 border-[#080808]"
+                                >
+                            </div>
+                            <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-rose-700 text-white text-xs font-bold px-4 py-1 rounded-full shadow shadow-rose-600/40">
+                                සුදු (Sudu) 💖
+                            </span>
+                        </div>
+
+                        <h3 class="font-romantic text-2xl font-bold text-white mt-2">Thavinsa Kawmini</h3>
+                        <p class="text-xs uppercase tracking-widest text-rose-400 font-semibold mt-1">My Queen &amp; Happiness</p>
+
+                        <div class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-rose-950/60 border border-rose-500/30 text-rose-100 text-sm font-medium">
+                            <i data-lucide="cake" class="w-4 h-4 text-rose-500"></i>
+                            <span>Birthday: <strong class="text-white">2009.05.28</strong></span>
+                        </div>
+
+                        <p class="font-sinhala text-sm text-rose-200/75 mt-4 leading-relaxed">
+                            "මගේ ජීවිතේට ආපු ලස්සනම සුරංගනාවිය... මගේ හැම හිනාවකම අයිතිකාරිය."
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 5. "OUR JOURNEY" INTERACTIVE BOOK (Dark Crimson Paper)
+            ========================================================== -->
+            <section id="journey-sec" class="scroll-mt-20 space-y-6">
+                <div class="text-center space-y-2">
+                    <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-950/80 border border-rose-500/35 text-rose-300 text-xs font-bold">
+                        <i data-lucide="book-open" class="w-3.5 h-3.5 text-rose-500"></i>
+                        <span>Interactive Memory Book</span>
+                    </div>
+                    <h2 class="font-romantic text-3xl sm:text-4xl font-bold text-white">Our Journey 📖❤️</h2>
+                    <p class="font-sinhala text-sm text-rose-300/80">
+                        අපි දෙන්නගේ ආදර කතාවේ ලස්සන මතකයන් මේ පොතේ ලියලා තියමු
+                    </p>
+                </div>
+
+                <!-- Open Book Container -->
+                <div class="max-w-4xl mx-auto bg-[#12080a] p-2 sm:p-4 rounded-3xl border border-rose-500/40 shadow-[0_0_35px_-10px_rgba(225,29,72,0.3)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 rounded-2xl overflow-hidden bg-[#16090c] relative">
+                        <!-- Center Book Spine Shadow on Desktop -->
+                        <div class="hidden md:block absolute inset-y-0 left-1/2 -translate-x-1/2 w-8 book-spine pointer-events-none z-10"></div>
+
+                        <!-- Left Page: Current Story Chapter Display -->
+                        <div class="book-paper p-6 sm:p-8 border-b md:border-b-0 md:border-r border-rose-500/25 flex flex-col justify-between min-h-[360px]">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-rose-400 font-semibold mb-3">
+                                    <span id="book-page-num">Page 1 of 2</span>
+                                    <span id="book-entry-date">2026.07.18</span>
+                                </div>
+                                <h3 id="book-entry-title" class="font-romantic text-xl sm:text-2xl font-bold text-white mb-3">
+                                    අපේ ආදරේ පටන් ගත්ත දවස ❤️
+                                </h3>
+                                <p id="book-entry-text" class="font-sinhala text-sm sm:text-base text-rose-100/90 whitespace-pre-line">
+                                    2026 ජූලි 18 වෙනිදා තමයි අපේ ජීවිතේ ලස්සනම පරිච්ඡේදය පටන් ගත්තේ. එදා ඉඳන් අද වෙනකම් ඔයා එක්ක ගත කරපු හැම මොහොතක්ම මට ගොඩක් වටිනවා.
+                                </p>
+                            </div>
+
+                            <!-- Book Page Navigation -->
+                            <div class="pt-6 mt-4 border-t border-rose-500/25 flex items-center justify-between">
+                                <button id="prev-page-btn" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-rose-950/90 border border-rose-500/35 text-rose-100 text-xs font-semibold hover:bg-rose-800 transition">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i> පෙර පිටුව
+                                </button>
+                                <span id="book-author-tag" class="text-xs italic text-rose-300 font-medium">— Induwara &amp; Thavinsa</span>
+                                <button id="next-page-btn" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-rose-950/90 border border-rose-500/35 text-rose-100 text-xs font-semibold hover:bg-rose-800 transition">
+                                    ඊළඟ පිටුව <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Page: Write New Entry Form -->
+                        <div class="p-6 sm:p-8 bg-[#0c0406] text-white flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-romantic text-lg sm:text-xl font-bold text-white mb-1 flex items-center gap-2">
+                                    <i data-lucide="pen-tool" class="w-4 h-4 text-rose-500"></i>
+                                    <span>අලුත් පිටුවක් ලියන්න</span>
+                                </h4>
+                                <p class="font-sinhala text-xs text-rose-300/75 mb-4">
+                                    බබාට හරි සුදුට හරි අලුත් මතකයක් මෙතන ලියලා පොතට එකතු කරන්න පුළුවන්.
+                                </p>
+
+                                <form id="book-entry-form" class="space-y-3">
+                                    <div>
+                                        <input type="text" id="new-page-title" placeholder="මාතෘකාව (උදා: අපේ පළවෙනි ට්‍රිප් එක)" class="w-full px-3.5 py-2 rounded-xl bg-[#080808] border border-rose-500/35 text-sm text-white placeholder-rose-300/40 focus:outline-none focus:ring-2 focus:ring-rose-500" required>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <input type="date" id="new-page-date" class="w-full px-3 py-2 rounded-xl bg-[#080808] border border-rose-500/35 text-xs text-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                                        <select id="new-page-author" class="w-full px-3 py-2 rounded-xl bg-[#080808] border border-rose-500/35 text-xs text-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                                            <option value="බබා (Induwara)">ලිව්වේ: බබා (Induwara)</option>
+                                            <option value="සුදු (Thavinsa)">ලිව්වේ: සුදු (Thavinsa)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <textarea id="new-page-content" rows="4" placeholder="ඔයාගේ හිතේ තියෙන ආදරණීය මතකය මෙතන ලියන්න..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#080808] border border-rose-500/35 text-sm text-white placeholder-rose-300/40 focus:outline-none focus:ring-2 focus:ring-rose-500 resize-none" required></textarea>
+                                    </div>
+                                    <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-700 to-rose-600 text-white font-bold text-sm hover:from-rose-600 hover:to-rose-500 active:scale-95 transition flex items-center justify-center gap-2 shadow-md shadow-rose-600/30">
+                                        <i data-lucide="bookmark-plus" class="w-4 h-4"></i>
+                                        <span>පොතට එකතු කරන්න (Save Page)</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Romantic Quote Banner 2 -->
+            <div class="bg-[#12080a] border border-rose-500/35 rounded-3xl p-6 sm:p-8 text-center max-w-3xl mx-auto shadow-[0_0_25px_-8px_rgba(225,29,72,0.3)]">
+                <p class="font-sinhala text-base sm:text-lg text-rose-50 font-semibold leading-relaxed">
+                    "ඔයාගේ එක හිනාවක් ඇති මගේ මුළු දවසම සතුටින් පුරවන්න... හැමදාම ඔයා මගේ විතරමයි සුදු ❤️"
+                </p>
+            </div>
+
+            <!-- =========================================================
+                 6. SHARED PHOTO COLLECTION & OUR SONGS (Natural Color Gallery)
+            ========================================================== -->
+            <section id="gallery-sec" class="scroll-mt-20 space-y-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-rose-500/25 pb-4">
+                    <div>
+                        <h2 class="font-romantic text-3xl sm:text-4xl font-bold text-white">Our Memories &amp; Songs 📸🎵</h2>
+                        <p class="font-sinhala text-sm text-rose-300/80 mt-1">
+                            දෙන්නගෙන් කවුරු ෆොටෝ එකක් හරි සිංදුවක් හරි දැම්මත් දෙන්නටම පේන විදියට Save වෙලා තියෙනවා ❤️
+                        </p>
+                    </div>
+
+                    <!-- Add Photo / Add Song Buttons -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-rose-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-rose-600/30 hover:bg-rose-500 active:scale-95 transition">
+                            <i data-lucide="image-plus" class="w-4 h-4"></i>
+                            <span>Add Photo</span>
+                            <input type="file" id="photo-upload-input" accept="image/*" class="hidden">
+                        </label>
+                        <button id="toggle-song-modal-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#1a0a0e] border border-rose-500/40 text-rose-100 text-xs sm:text-sm font-semibold shadow-md hover:bg-rose-950 active:scale-95 transition">
+                            <i data-lucide="music" class="w-4 h-4 text-rose-500"></i>
+                            <span>Add Song</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Add Song Form Drawer (Hidden by default) -->
+                <div id="add-song-box" class="hidden rounded-3xl p-6 romantic-card max-w-xl mx-auto">
+                    <h3 class="font-romantic text-xl font-bold text-white mb-3 flex items-center gap-2">
+                        <i data-lucide="disc-3" class="w-5 h-5 text-rose-500"></i>
+                        <span>අපේ ආදරණීය සිංදුවක් එකතු කරන්න</span>
+                    </h3>
+                    <form id="song-form" class="space-y-3">
+                        <input type="text" id="song-title-input" placeholder="සිංදුවේ නම (Song Name)" class="w-full px-4 py-2.5 rounded-xl bg-[#080808] border border-rose-500/35 text-sm text-white placeholder-rose-300/40 focus:outline-none focus:ring-2 focus:ring-rose-500" required>
+                        <input type="text" id="song-dedication-input" placeholder="ඇයි මේ සිංදුව විශේෂ? (කෙටි සටහනක්)" class="w-full px-4 py-2.5 rounded-xl bg-[#080808] border border-rose-500/35 text-sm text-white placeholder-rose-300/40 focus:outline-none focus:ring-2 focus:ring-rose-500" required>
+                        <input type="url" id="song-link-input" placeholder="YouTube / Spotify Link (Optional)" class="w-full px-4 py-2.5 rounded-xl bg-[#080808] border border-rose-500/35 text-sm text-white placeholder-rose-300/40 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                        <div class="flex justify-end gap-2 pt-1">
+                            <button type="button" id="cancel-song-btn" class="px-4 py-2 rounded-xl text-xs font-semibold text-rose-300 hover:bg-rose-950/60">Cancel</button>
+                            <button type="submit" class="px-5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-500">Save Song 🎶</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Saved Songs Playlist Strip -->
+                <div id="songs-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Songs populated via JS -->
+                </div>
+
+                <!-- Photo Collection Grid -->
+                <div id="photo-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Photos populated via JS -->
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 7. "බබාට තෑගි යවන්න" (KISS LETTERS & LOVE NOTES)
+            ========================================================== -->
+            <section id="gifts-sec" class="scroll-mt-20 pb-12 space-y-8">
+                <div class="bg-gradient-to-b from-[#16070a] to-[#080808] rounded-3xl p-6 sm:p-10 romantic-card">
+                    <div class="text-center max-w-xl mx-auto space-y-2 mb-8">
+                        <span class="text-4xl">💌💋🎁</span>
+                        <h2 class="font-sinhala text-2xl sm:text-4xl font-bold text-white">
+                            බබාට තෑගි යවන්න (Kiss Letters)
+                        </h2>
+                        <p class="font-sinhala text-sm text-rose-300/80">
+                            ආදරණීය Kiss Letter එකක් හරි පුංචි තෑගි පණිවිඩයක් හරි ලියලා යවන්න... ඒවා හැමදාම මෙතන ලස්සනට Save වෙලා තියෙනවා! ❤️
+                        </p>
+                    </div>
+
+                    <!-- Send Kiss Letter Form -->
+                    <form id="kiss-letter-form" class="max-w-2xl mx-auto bg-[#080808]/90 p-5 sm:p-6 rounded-2xl border border-rose-500/35 shadow-sm space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-rose-200 mb-1">කවුද යවන්නේ? (From)</label>
+                                <select id="letter-sender" class="w-full px-3.5 py-2.5 rounded-xl bg-[#12080a] border border-rose-500/35 text-sm text-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                                    <option value="සුදු (Thavinsa) 💖">සුදු (Thavinsa) 💖</option>
+                                    <option value="බබා (Induwara) ❤️">බබා (Induwara) ❤️</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-rose-200 mb-1">තෑග්ග තෝරන්න (Gift Type)</label>
+                                <select id="letter-gift-type" class="w-full px-3.5 py-2.5 rounded-xl bg-[#12080a] border border-rose-500/35 text-sm text-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                                    <option value="💋 Sweet Kiss Letter">💋 Sweet Kiss Letter</option>
+                                    <option value="🤗 1,000 Warm Hugs">🤗 1,000 Warm Hugs</option>
+                                    <option value="🍫 Chocolate & Ice Cream">🍫 Chocolate &amp; Ice Cream</option>
+                                    <option value="🌹 Red Rose & Love Note">🌹 Red Rose &amp; Love Note</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-rose-200 mb-1">ආදර පණිවිඩය (Your Kiss Letter)</label>
+                            <textarea id="letter-message-input" rows="3" placeholder="උම්ම්ම්මා බබා... මම ඔයාට ගොඩක් ආදරෙයි! ❤️💋" class="w-full px-4 py-3 rounded-xl bg-[#12080a] border border-rose-500/35 text-sm text-white placeholder-rose-300/40 focus:outline-none focus:ring-2 focus:ring-rose-500 resize-none" required></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-rose-700 via-rose-600 to-rose-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-rose-600/35 hover:from-rose-600 hover:to-rose-500 active:scale-95 transition flex items-center justify-center gap-2">
+                            <span>Kiss Letter එක යවන්න</span>
+                            <span>💋💌</span>
+                        </button>
+                    </form>
+
+                    <!-- Saved Kiss Letters Wall -->
+                    <div id="kiss-letters-wall" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Kiss letters rendered via JS -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="relative z-10 text-center py-6 px-4 text-xs text-rose-300/60 border-t border-rose-500/25 bg-[#080808]">
+            <p class="font-romantic font-bold text-sm text-white">Induwara &amp; Thavinsa's Love Story ❤️🖤</p>
+            <p class="mt-1 font-sinhala">Forever &amp; Always • Since 2026.07.18</p>
+        </footer>
+
+        <!-- =========================================================
+             8. CORNER FLOATING KISS BUTTON (Bottom Right - Glowing Red)
+        ========================================================== -->
+        <button 
+            id="corner-kiss-btn" 
+            title="Click to send lots of kisses! 💋"
+            class="kiss-fab fixed bottom-5 right-5 z-40 w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-gradient-to-tr from-rose-700 to-rose-500 text-white border-2 border-rose-300/70 flex flex-col items-center justify-center hover:scale-110 active:scale-90 transition cursor-pointer select-none"
+        >
+            <span class="text-2xl sm:text-3xl leading-none">😘</span>
+            <span class="text-[10px] font-extrabold tracking-wider uppercase mt-0.5">Kiss</span>
+        </button>
+
+    </div>
+
+    <!-- =========================================================
+         FIREBASE & INTERACTIVE APPLICATION LOGIC
+    ========================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Initialize Icons
+        lucide.createIcons();
+
+        // ---------------------------------------------------------
+        // HELPER: BURST PARTICLES (Red & Black Hearts & Red Kisses)
+        // ---------------------------------------------------------
+        function triggerEmojiShower(emojis, count = 45) {
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'burst-particle';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = `${Math.random() * 96 + 2}vw`;
+                el.style.fontSize = `${Math.random() * 22 + 20}px`;
+                el.style.animationDuration = `${Math.random() * 1.8 + 1.8}s`;
+                el.style.animationDelay = `${Math.random() * 0.6}s`;
+                document.body.appendChild(el);
+
+                setTimeout(() => {
+                    el.remove();
+                }, 4200);
+            }
+        }
+
+        // Ambient floating background hearts (Red & Black)
+        (function createAmbientHearts() {
+            const container = document.getElementById('ambient-hearts');
+            const icons = ['❤️', '🖤', '♥️', '💖'];
+            for (let i = 0; i < 14; i++) {
+                const h = document.createElement('div');
+                h.className = 'ambient-heart text-rose-500/40';
+                h.textContent = icons[i % icons.length];
+                h.style.left = `${Math.random() * 100}vw`;
+                h.style.fontSize = `${Math.random() * 14 + 12}px`;
+                h.style.animationDuration = `${Math.random() * 12 + 12}s`;
+                h.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(h);
+            }
+        })();
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(text, emoji = '❤️') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = text;
+            document.getElementById('toast-emoji').textContent = emoji;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 3000);
+        }
+
+        // ---------------------------------------------------------
+        // 1. PASSWORD LOCK SCREEN LOGIC (Password: 20260718)
+        // ---------------------------------------------------------
+        const lockScreen = document.getElementById('lock-screen');
+        const lockCard = document.getElementById('lock-card');
+        const appWrapper = document.getElementById('app-wrapper');
+        const passwordForm = document.getElementById('password-form');
+        const passwordInput = document.getElementById('password-input');
+        const passwordError = document.getElementById('password-error');
+
+        passwordForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const entered = passwordInput.value.trim();
+
+            if (entered === '20260718') {
+                passwordError.classList.add('hidden');
+                // Huge burst of red & black hearts when entering!
+                triggerEmojiShower(['❤️', '🖤', '♥️', '💖', '❤️', '🖤'], 65);
+
+                lockScreen.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+                appWrapper.classList.remove('hidden');
+
+                setTimeout(() => {
+                    lockScreen.style.display = 'none';
+                    appWrapper.classList.remove('opacity-0');
+                    // Second gentle wave of Red & Black hearts
+                    triggerEmojiShower(['❤️', '🖤', '♥️'], 30);
+                }, 600);
+            } else {
+                passwordError.classList.remove('hidden');
+                lockCard.classList.remove('shake-anim');
+                void lockCard.offsetWidth; // trigger reflow
+                lockCard.classList.add('shake-anim');
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        });
+
+        // ---------------------------------------------------------
+        // 2. LIVE ANNIVERSARY DAY COUNTER (From 2026.07.18)
+        // ---------------------------------------------------------
+        const anniversaryStart = new Date('2026-07-18T00:00:00');
+
+        function updateCounter() {
+            const now = new Date();
+            let diff = now - anniversaryStart;
+            if (diff < 0) diff = 0;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('count-days').textContent = days;
+            document.getElementById('count-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('count-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('count-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        updateCounter();
+        setInterval(updateCounter, 1000);
+
+        // ---------------------------------------------------------
+        // 3. CORNER KISS BUTTON & HEADER LOVE BUTTON
+        // ---------------------------------------------------------
+        document.getElementById('corner-kiss-btn').addEventListener('click', () => {
+            triggerEmojiShower(['💋', '😘', '❤️', '🖤', '♥️', '😚'], 55);
+            showToast('උම්ම්ම්මා! Kisses sent to your love! 💋', '😘');
+        });
+
+        document.getElementById('header-heart-btn').addEventListener('click', () => {
+            triggerEmojiShower(['❤️', '🖤', '♥️', '💖'], 35);
+        });
+
+        // ---------------------------------------------------------
+        // 4. SHARED PERSISTENT STORAGE (Firestore + Fallback State)
+        // ---------------------------------------------------------
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'induwara-thavinsa-love';
+
+        // Default Pre-populated Data (Includes user's uploaded couple photos!)
+        let journeyPages = [
+            {
+                id: 'default-1',
+                title: 'අපේ ආදරේ පටන් ගත්ත දවස ❤️',
+                date: '2026-07-18',
+                author: 'Induwara & Thavinsa',
+                content: '2026 ජූලි 18 වෙනිදා තමයි අපේ ජීවිතේ ලස්සනම පරිච්ඡේදය පටන් ගත්තේ. එදා ඉඳන් අද වෙනකම් ඔයා එක්ක ගත කරපු හැම මොහොතක්ම මට ගොඩක් වටිනවා. මගේ සුදු හැමදාම මගේ ළඟින් ඉන්න.',
+                createdAt: 1
+            },
+            {
+                id: 'default-2',
+                title: 'අපි දෙන්නගේ ලස්සන හිනාවන් ✨',
+                date: '2026-12-11',
+                author: 'බබා (Induwara)',
+                content: 'ඔයා මගේ ළඟ ඉද්දි මට මුළු ලෝකෙම ලැබුණා වගේ දැනෙනවා සුදු. අපි දෙන්නා එකට ඉන්න හැම ෆොටෝ එකක්ම, හැම මතකයක්ම මගේ හදවතේ හැමදාම තියෙනවා.',
+                createdAt: 2
+            }
+        ];
+
+        let sharedPhotos = [
+            {
+                id: 'photo-1',
+                url: 'WhatsApp Image 2026-12-12 at 1.46.08 PM.jpeg',
+                caption: 'You & Me Forever ❤️',
+                addedBy: 'Induwara & Thavinsa',
+                createdAt: 4
+            },
+            {
+                id: 'photo-2',
+                url: 'WhatsApp Image 2026-12-11 at 11.43.03 PM.jpeg',
+                caption: 'අපේ ආදරණීය මොහොතක් 🥰',
+                addedBy: 'බබා & සුදු',
+                createdAt: 3
+            },
+            {
+                id: 'photo-3',
+                url: 'WhatsApp Image 2026-12-11 at 11.43.05 PM (1).jpeg',
+                caption: 'හැමදාම මේ වගේ හිනාවෙලා ඉමු 💖',
+                addedBy: 'බබා & සුදු',
+                createdAt: 2
+            },
+            {
+                id: 'photo-4',
+                url: 'WhatsApp Image 2026-12-11 at 11.43.05 PM.jpeg',
+                caption: 'My Favorite Person in the World ✨',
+                addedBy: 'බබා & සුදු',
+                createdAt: 1
+            }
+        ];
+
+        let sharedSongs = [
+            {
+                id: 'song-1',
+                title: 'Oya Nisa Mage Sina (ඔයා නිසා මගේ සිනා)',
+                dedication: 'මගේ සුදු වෙනුවෙන් මගේ හිතේ තියෙන ආදරේ 🎶❤️',
+                link: '',
+                createdAt: 1
+            }
+        ];
+
+        let kissLetters = [
+            {
+                id: 'kiss-1',
+                sender: 'බබා (Induwara) 💙',
+                giftType: '💋 Sweet Kiss Letter',
+                message: 'මගේ සුදුට ගොඩාක් ආදරෙයි! හැමදාම සතුටින් ඉන්න මගේ මැණික. උම්ම්ම්මා! 💋❤️',
+                createdAt: 1
+            }
+        ];
+
+        let currentBookIndex = 0;
+
+        // Render Functions
+        function renderBookPage() {
+            if (journeyPages.length === 0) return;
+            if (currentBookIndex >= journeyPages.length) currentBookIndex = journeyPages.length - 1;
+            if (currentBookIndex < 0) currentBookIndex = 0;
+
+            const page = journeyPages[currentBookIndex];
+            document.getElementById('book-page-num').textContent = `Page ${currentBookIndex + 1} of ${journeyPages.length}`;
+            document.getElementById('book-entry-date').textContent = page.date || 'Forever';
+            document.getElementById('book-entry-title').textContent = page.title;
+            document.getElementById('book-entry-text').textContent = page.content;
+            document.getElementById('book-author-tag').textContent = `— ${page.author || 'Induwara & Thavinsa'}`;
+        }
+
+        function renderSongs() {
+            const list = document.getElementById('songs-list');
+            list.innerHTML = '';
+            sharedSongs.forEach(song => {
+                const item = document.createElement('div');
+                item.className = 'rounded-2xl p-4 romantic-card flex items-center justify-between gap-3 hover:border-rose-500/70 transition';
+                item.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-11 shrink-0 rounded-full bg-gradient-to-tr from-rose-700 to-rose-500 text-white flex items-center justify-center shadow shadow-rose-600/30">
+                            <i data-lucide="music" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-sm text-white truncate">${escapeHtml(song.title)}</h4>
+                            <p class="font-sinhala text-xs text-rose-200/75 truncate">${escapeHtml(song.dedication)}</p>
+                        </div>
+                    </div>
+                    ${song.link ? `<a href="${escapeHtml(song.link)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold hover:bg-rose-500 transition">Play ▶</a>` : `<span class="text-rose-500 text-lg">🎵</span>`}
+                `;
+                list.appendChild(item);
+            });
+            lucide.createIcons();
+        }
+
+        function renderPhotos() {
+            const grid = document.getElementById('photo-gallery-grid');
+            grid.innerHTML = '';
+            sharedPhotos.forEach(photo => {
+                const card = document.createElement('div');
+                card.className = 'p-3 rounded-3xl romantic-card group overflow-hidden flex flex-col hover:border-rose-500/75 hover:shadow-[0_0_28px_-4px_rgba(225,29,72,0.45)] transition duration-300';
+                card.innerHTML = `
+                    <div class="relative rounded-2xl overflow-hidden aspect-[4/4] bg-[#080808] ring-1 ring-rose-500/20">
+                        <img 
+                            src="${photo.url}" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x600/12080a/fda4af?text=Our+Love+Memory+%E2%9D%A4%EF%B8%8F';"
+                            alt="${escapeHtml(photo.caption)}" 
+                            class="love-photo w-full h-full object-cover group-hover:scale-105"
+                        >
+                    </div>
+                    <div class="pt-3 px-1 flex items-center justify-between gap-2">
+                        <p class="font-sinhala text-xs sm:text-sm font-medium text-rose-50 truncate">${escapeHtml(photo.caption)}</p>
+                        <span class="shrink-0 text-[10px] bg-rose-950/90 border border-rose-500/35 text-rose-200 px-2.5 py-0.5 rounded-full font-semibold">${escapeHtml(photo.addedBy || 'Us')}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderKissLetters() {
+            const wall = document.getElementById('kiss-letters-wall');
+            wall.innerHTML = '';
+            kissLetters.forEach(letter => {
+                const card = document.createElement('div');
+                card.className = 'bg-[#080808] rounded-2xl p-5 border border-rose-500/35 shadow-[0_0_20px_-8px_rgba(225,29,72,0.3)] flex flex-col justify-between space-y-3 hover:-translate-y-0.5 hover:border-rose-500/70 transition';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-600 text-white">${escapeHtml(letter.giftType)}</span>
+                            <span class="text-lg">💋</span>
+                        </div>
+                        <p class="font-sinhala text-sm text-rose-100 leading-relaxed whitespace-pre-line">"${escapeHtml(letter.message)}"</p>
+                    </div>
+                    <div class="pt-2 border-t border-rose-500/20 flex items-center justify-between text-xs text-rose-300/80 font-semibold">
+                        <span>From: ${escapeHtml(letter.sender)}</span>
+                        <span>❤️</span>
+                    </div>
+                `;
+                wall.appendChild(card);
+            });
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // Initial Render
+        renderBookPage();
+        renderSongs();
+        renderPhotos();
+        renderKissLetters();
+
+        // ---------------------------------------------------------
+        // FIREBASE INITIALIZATION & REAL-TIME SYNC
+        // ---------------------------------------------------------
+        async function initSharedCloud() {
+            try {
+                if (typeof __firebase_config === 'undefined') return;
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+
+                // 1. Listen to Shared Journey Book Pages
+                const bookCol = collection(db, 'artifacts', appId, 'public', 'data', 'journey_pages');
+                onSnapshot(bookCol, (snap) => {
+                    if (!snap.empty) {
+                        const cloudPages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                        cloudPages.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                        // Keep default pages + cloud pages
+                        const defaults = journeyPages.filter(p => p.id.startsWith('default-'));
+                        journeyPages = [...defaults, ...cloudPages];
+                        renderBookPage();
+                    }
+                }, (err) => console.error('Book sync error:', err));
+
+                // 2. Listen to Shared Photos
+                const photosCol = collection(db, 'artifacts', appId, 'public', 'data', 'couple_photos');
+                onSnapshot(photosCol, (snap) => {
+                    if (!snap.empty) {
+                        const cloudPhotos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                        cloudPhotos.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        const defaults = sharedPhotos.filter(p => p.id.startsWith('photo-'));
+                        sharedPhotos = [...cloudPhotos, ...defaults];
+                        renderPhotos();
+                    }
+                }, (err) => console.error('Photos sync error:', err));
+
+                // 3. Listen to Shared Songs
+                const songsCol = collection(db, 'artifacts', appId, 'public', 'data', 'couple_songs');
+                onSnapshot(songsCol, (snap) => {
+                    if (!snap.empty) {
+                        const cloudSongs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                        cloudSongs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        const defaults = sharedSongs.filter(s => s.id.startsWith('song-'));
+                        sharedSongs = [...cloudSongs, ...defaults];
+                        renderSongs();
+                    }
+                }, (err) => console.error('Songs sync error:', err));
+
+                // 4. Listen to Shared Kiss Letters
+                const lettersCol = collection(db, 'artifacts', appId, 'public', 'data', 'kiss_letters');
+                onSnapshot(lettersCol, (snap) => {
+                    if (!snap.empty) {
+                        const cloudLetters = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                        cloudLetters.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        const defaults = kissLetters.filter(l => l.id.startsWith('kiss-'));
+                        kissLetters = [...cloudLetters, ...defaults];
+                        renderKissLetters();
+                    }
+                }, (err) => console.error('Letters sync error:', err));
+
+            } catch (error) {
+                console.error('Cloud init fallback to session mode:', error);
+            }
+        }
+        initSharedCloud();
+
+        // ---------------------------------------------------------
+        // INTERACTIVE HANDLERS (Book, Photos, Songs, Kiss Letters)
+        // ---------------------------------------------------------
+
+        // Book Page Turners
+        document.getElementById('prev-page-btn').addEventListener('click', () => {
+            if (currentBookIndex > 0) {
+                currentBookIndex--;
+                renderBookPage();
+            } else {
+                showToast('මේ පොතේ පළවෙනි පිටුව බබා 📖', '✨');
+            }
+        });
+
+        document.getElementById('next-page-btn').addEventListener('click', () => {
+            if (currentBookIndex < journeyPages.length - 1) {
+                currentBookIndex++;
+                renderBookPage();
+            } else {
+                showToast('මේ අන්තිම පිටුව! දකුණු පැත්තෙන් අලුත් පිටුවක් ලියන්න ✍️', '💖');
+            }
+        });
+
+        // Add New Book Entry
+        document.getElementById('book-entry-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('new-page-title').value.trim();
+            const date = document.getElementById('new-page-date').value || new Date().toISOString().split('T')[0];
+            const author = document.getElementById('new-page-author').value;
+            const content = document.getElementById('new-page-content').value.trim();
+
+            if (!title || !content) return;
+
+            const newEntry = {
+                title,
+                date,
+                author,
+                content,
+                createdAt: Date.now()
+            };
+
+            // Optimistic UI update
+            journeyPages.push({ id: 'local-' + Date.now(), ...newEntry });
+            currentBookIndex = journeyPages.length - 1;
+            renderBookPage();
+            e.target.reset();
+            showToast('අලුත් මතකය පොතේ Save වුණා! 📖❤️', '✨');
+
+            if (db && currentUser) {
+                try {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'journey_pages'), newEntry);
+                } catch (err) {
+                    console.error('Error saving book page:', err);
+                }
+            }
+        });
+
+        // Compress Image before saving so both can view smoothly
+        function compressImageFile(file, maxWidth = 800, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = event.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Photo Upload Handler
+        document.getElementById('photo-upload-input').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            showToast('ෆොටෝ එක Upload වෙමින් පවතී... 📸', '⏳');
+            try {
+                const compressedDataUrl = await compressImageFile(file);
+                const newPhoto = {
+                    url: compressedDataUrl,
+                    caption: 'අපේ අලුත් මතකයක් ❤️',
+                    addedBy: 'බබා & සුදු',
+                    createdAt: Date.now()
+                };
+
+                sharedPhotos.unshift({ id: 'local-photo-' + Date.now(), ...newPhoto });
+                renderPhotos();
+                triggerEmojiShower(['❤️', '🖤', '📸'], 25);
+                showToast('ෆොටෝ එක Save වුණා! දෙන්නටම පේනවා ❤️', '📸');
+
+                if (db && currentUser) {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'couple_photos'), newPhoto);
+                }
+            } catch (err) {
+                console.error('Photo upload error:', err);
+                showToast('ෆොටෝ එක දාන්න බැරි වුණා, ආයේ බලන්න 🥺', '⚠️');
+            }
+            e.target.value = '';
+        });
+
+        // Song Drawer Toggle & Submit
+        const addSongBox = document.getElementById('add-song-box');
+        document.getElementById('toggle-song-modal-btn').addEventListener('click', () => {
+            addSongBox.classList.toggle('hidden');
+        });
+        document.getElementById('cancel-song-btn').addEventListener('click', () => {
+            addSongBox.classList.add('hidden');
+        });
+
+        document.getElementById('song-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('song-title-input').value.trim();
+            const dedication = document.getElementById('song-dedication-input').value.trim();
+            const link = document.getElementById('song-link-input').value.trim();
+
+            if (!title) return;
+
+            const newSong = {
+                title,
+                dedication,
+                link,
+                createdAt: Date.now()
+            };
+
+            sharedSongs.unshift({ id: 'local-song-' + Date.now(), ...newSong });
+            renderSongs();
+            e.target.reset();
+            addSongBox.classList.add('hidden');
+            showToast('සිංදුව Save වුණා! 🎶❤️', '🎵');
+
+            if (db && currentUser) {
+                try {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'couple_songs'), newSong);
+                } catch (err) {
+                    console.error('Song save error:', err);
+                }
+            }
+        });
+
+        // Send Kiss Letter Form Submit
+        document.getElementById('kiss-letter-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const sender = document.getElementById('letter-sender').value;
+            const giftType = document.getElementById('letter-gift-type').value;
+            const message = document.getElementById('letter-message-input').value.trim();
+
+            if (!message) return;
+
+            const newLetter = {
+                sender,
+                giftType,
+                message,
+                createdAt: Date.now()
+            };
+
+            kissLetters.unshift({ id: 'local-kiss-' + Date.now(), ...newLetter });
+            renderKissLetters();
+            e.target.reset();
+            triggerEmojiShower(['💋', '💌', '❤️', '🖤', '😘'], 45);
+            showToast('Kiss Letter එක බබාට යැව්වා! 💋💌', '❤️');
+
+            if (db && currentUser) {
+                try {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'kiss_letters'), newLetter);
+                } catch (err) {
+                    console.error('Kiss letter save error:', err);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
